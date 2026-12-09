@@ -1,0 +1,48 @@
+﻿@{
+    ViewBag.Title = "إضافة مؤسسة جديدة";
+}
+
+<div class="container mt-4" style="max-width: 600px;" dir="rtl">
+    <h3 class="mb-3">إضافة مؤسسة جديدة وحساب مدير</h3>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @using (Html.BeginForm("Create", "Tenants", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">اسم المؤسسة / الجامعة</label>
+            <input type="text" name="name" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">رمز المؤسسة (Code)</label>
+            <input type="text" name="code" class="form-control" required />
+        </div>
+
+        <hr />
+        <h5>بيانات مدير المؤسسة</h5>
+
+        <div class="mb-3">
+            <label class="form-label">اسم المدير</label>
+            <input type="text" name="adminName" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">البريد الإلكتروني للمدير</label>
+            <input type="email" name="adminEmail" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">كلمة المرور</label>
+            <input type="password" name="adminPassword" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-success">حفظ المؤسسة</button>
+        @Html.ActionLink("رجوع", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>

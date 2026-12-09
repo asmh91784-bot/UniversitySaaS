@@ -1,0 +1,25 @@
+﻿@model UniversitySaaS.Models.Tenant
+@{
+    ViewBag.Title = "تعديل مؤسسة";
+}
+<h2>تعديل مؤسسة</h2>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.TenantId)
+    <div>
+        <label>اسم المؤسسة</label>
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+    </div>
+    <div>
+        <label>الرمز Code</label>
+        @Html.TextBoxFor(m => m.Code, new { @class = "form-control" })
+    </div>
+    <div>
+        <label>نشطة؟</label>
+        @Html.CheckBoxFor(m => m.IsActive)
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    @Html.ActionLink("رجوع", "Index")
+}

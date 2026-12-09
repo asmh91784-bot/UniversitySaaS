@@ -1,0 +1,56 @@
+﻿
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+@model IEnumerable<UniversitySaaS.Models.Student>
+@{
+    ViewBag.Title = "الطلاب - " + (Session["TenantName"] ?? "النظام الجامعي");
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-0">إدارة الطلاب</h3>
+            <small class="text-muted">المؤسسة الحالية: @(Session["TenantName"] ?? "")</small>
+        </div>
+        <div>
+            @Html.ActionLink("إضافة طالب", "Create", null, new { @class = "btn btn-primary" })
+            @Html.ActionLink("المؤسسات", "Index", "Tenants", null, new { @class = "btn btn-outline-secondary" })
+            @Html.ActionLink("تسجيل الخروج", "Logout", "Account", null, new { @class = "btn btn-outline-danger" })
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>الرقم الجامعي</th>
+                <th>الاسم الكامل</th>
+                <th>البريد الإلكتروني</th>
+                <th>القسم</th>
+                <th>سنة الالتحاق</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.StudentNumber</td>
+                    <td>@item.FullName</td>
+                    <td>@item.Email</td>
+                    <td>@(item.Department != null ? item.Department.Name : "")</td>
+                    <td>@item.EnrollmentYear</td>
+                    <td>
+                        @Html.ActionLink("تعديل", "Edit", new { id = item.StudentId }, new { @class = "btn btn-sm btn-warning" })
+                        @Html.ActionLink("حذف", "Delete", new { id = item.StudentId }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

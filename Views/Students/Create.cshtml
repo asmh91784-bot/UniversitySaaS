@@ -1,0 +1,43 @@
+﻿@model UniversitySaaS.Models.Student
+@{
+    ViewBag.Title = "إضافة طالب جديد";
+}
+
+<div class="container mt-4" style="max-width: 600px;" dir="rtl">
+    <h3 class="mb-3">إضافة طالب جديد</h3>
+
+    @using (Html.BeginForm("Create", "Students", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.StudentNumber, "الرقم الجامعي", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.StudentNumber, new { @class = "form-control", required = "required" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FullName, "الاسم الكامل", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", required = "required" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Email, "البريد الإلكتروني", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.DepartmentId, "القسم", new { @class = "form-label" })
+            @Html.DropDownList("DepartmentId", null, "-- اختر القسم --", new { @class = "form-select", required = "required" })
+            @Html.ValidationMessageFor(m => m.DepartmentId, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.EnrollmentYear, "سنة الالتحاق", new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.EnrollmentYear, new { @class = "form-control", type = "number", required = "required" })
+        </div>
+
+        <button type="submit" class="btn btn-success">حفظ</button>
+        @Html.ActionLink("رجوع", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>

@@ -1,0 +1,11 @@
+﻿@model UniversitySaaS.Models.Tenant
+@{
+    ViewBag.Title = "حذف مؤسسة";
+}
+<h2>هل أنت متأكد من حذف المؤسسة؟</h2>
+<p><b>@Model.Name</b> - @Model.Code</p>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">نعم، احذف</button>
+    @Html.ActionLink("إلغاء", "Index")}

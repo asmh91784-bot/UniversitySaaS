@@ -1,0 +1,29 @@
+﻿@model UniversitySaaS.Models.College
+
+@{
+    ViewBag.Title = "حذف كلية";
+}
+
+<h2>تأكيد حذف الكلية</h2>
+
+<h3>هل أنت متأكد من حذف هذه الكلية؟</h3>
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>اسم الكلية</dt>
+        <dd>@Model.Name</dd>
+
+        <dt>رمز الكلية</dt>
+        <dd>@Model.Code</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="حذف" class="btn btn-danger" />
+            @Html.ActionLink("إلغاء", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>

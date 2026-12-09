@@ -1,0 +1,36 @@
+﻿@model UniversitySaaS.Models.Student
+@{
+    ViewBag.Title = "حذف طالب";
+}
+
+<div class="container mt-4" style="max-width: 550px;" dir="rtl">
+    <h3 class="text-danger mb-3">تأكيد حذف الطالب</h3>
+
+    <div class="alert alert-warning">
+        هل أنت متأكد من حذف الطالب <strong>@Model.FullName</strong> برقم جامعي <strong>@Model.StudentNumber</strong>؟
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-4">الرقم الجامعي</dt>
+        <dd class="col-sm-8">@Model.StudentNumber</dd>
+
+        <dt class="col-sm-4">الاسم الكامل</dt>
+        <dd class="col-sm-8">@Model.FullName</dd>
+
+        <dt class="col-sm-4">البريد الإلكتروني</dt>
+        <dd class="col-sm-8">@Model.Email</dd>
+
+        <dt class="col-sm-4">القسم</dt>
+        <dd class="col-sm-8">@(Model.Department != null ? Model.Department.Name : "")</dd>
+
+        <dt class="col-sm-4">سنة الالتحاق</dt>
+        <dd class="col-sm-8">@Model.EnrollmentYear</dd>
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Students", new { id = Model.StudentId }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">تأكيد الحذف</button>
+        @Html.ActionLink("إلغاء", "Index", null, new { @class = "btn btn-secondary" })
+    }
+</div>

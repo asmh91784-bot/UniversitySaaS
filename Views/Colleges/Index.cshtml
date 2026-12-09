@@ -1,0 +1,41 @@
+﻿@model IEnumerable<UniversitySaaS.Models.College>
+
+@{
+    ViewBag.Title = "الكليات";
+}
+
+<h2>الكليات</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<p>
+    @Html.ActionLink("إضافة كلية جديدة", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>اسم الكلية</th>
+            <th>رمز الكلية</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Code</td>
+                <td>
+                    @Html.ActionLink("تعديل", "Edit", new { id = item.CollegeId }, new { @class = "btn btn-sm btn-warning" })
+                    @Html.ActionLink("حذف", "Delete", new { id = item.CollegeId }, new { @class = "btn btn-sm btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
